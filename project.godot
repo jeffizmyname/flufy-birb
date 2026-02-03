@@ -1,0 +1,37 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="flufy birb"
+run/main_scene="uid://cl1brwqkeey8k"
+config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*res://global.gd"
+
+[display]
+
+window/size/viewport_width=360
+window/size/viewport_height=640
+
+[dotnet]
+
+project/assembly_name="flufy birb"
+
+[global_group]
+
+player=""
+
+[rendering]
+
+environment/defaults/default_clear_color=Color(0.21750002, 0.74112517, 0.75, 1)

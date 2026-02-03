@@ -1,0 +1,110 @@
+[gd_scene load_steps=9 format=3 uid="uid://drvp5gol0wbny"]
+
+[ext_resource type="Script" uid="uid://cvlraysvhp3if" path="res://floor.gd" id="1_cgngl"]
+[ext_resource type="Texture2D" uid="uid://58t6eqrxfoov" path="res://flur.png" id="1_oj3tl"]
+[ext_resource type="Texture2D" uid="uid://xgcafx6ihgcn" path="res://clouds.png" id="3_36s4f"]
+[ext_resource type="Texture2D" uid="uid://c5ocfpf65mlhg" path="res://distant.png" id="4_v5cjn"]
+[ext_resource type="Texture2D" uid="uid://cye74vyd7te6v" path="res://city.png" id="5_ce06e"]
+[ext_resource type="Texture2D" uid="uid://b5oqmjqoymwsd" path="res://grass.png" id="6_2jbdd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cgngl"]
+size = Vector2(360, 129.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wd3ws"]
+size = Vector2(361, 12)
+
+[node name="floor" type="StaticBody2D"]
+
+[node name="flor1" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(180.00002, 619)
+scale = Vector2(2.813, 2.5)
+texture = ExtResource("1_oj3tl")
+script = ExtResource("1_cgngl")
+
+[node name="flor2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(539.5, 619)
+scale = Vector2(2.8124998, 2.4999998)
+texture = ExtResource("1_oj3tl")
+script = ExtResource("1_cgngl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(180, 576)
+shape = SubResource("RectangleShape2D_cgngl")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(180.5, -6)
+shape = SubResource("RectangleShape2D_wd3ws")
+
+[node name="clouds1" type="Sprite2D" parent="."]
+z_index = -4
+texture_filter = 1
+position = Vector2(180, 441.00003)
+scale = Vector2(2.8124998, 2.5)
+texture = ExtResource("3_36s4f")
+script = ExtResource("1_cgngl")
+floor_speed = 5
+
+[node name="distant1" type="Sprite2D" parent="."]
+z_index = -3
+texture_filter = 1
+position = Vector2(179.99998, 441.00003)
+scale = Vector2(2.8124998, 2.5)
+texture = ExtResource("4_v5cjn")
+script = ExtResource("1_cgngl")
+floor_speed = 10
+
+[node name="city1" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(180, 441)
+scale = Vector2(2.8124998, 2.5)
+texture = ExtResource("5_ce06e")
+script = ExtResource("1_cgngl")
+floor_speed = 20
+
+[node name="grass1" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 1
+position = Vector2(180, 441.00003)
+scale = Vector2(2.8124998, 2.5)
+texture = ExtResource("6_2jbdd")
+script = ExtResource("1_cgngl")
+floor_speed = 30
+
+[node name="clouds2" type="Sprite2D" parent="."]
+z_index = -4
+texture_filter = 1
+position = Vector2(539.5, 438.5)
+scale = Vector2(2.812, 2.5)
+texture = ExtResource("3_36s4f")
+script = ExtResource("1_cgngl")
+floor_speed = 5
+
+[node name="distant2" type="Sprite2D" parent="."]
+z_index = -3
+texture_filter = 1
+position = Vector2(539.968, 446.00012)
+scale = Vector2(2.812, 2.5)
+texture = ExtResource("4_v5cjn")
+script = ExtResource("1_cgngl")
+floor_speed = 10
+
+[node name="city2" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 1
+position = Vector2(539.5, 446)
+scale = Vector2(2.812, 2.5)
+texture = ExtResource("5_ce06e")
+script = ExtResource("1_cgngl")
+floor_speed = 20
+
+[node name="grass2" type="Sprite2D" parent="."]
+z_index = -1
+texture_filter = 1
+position = Vector2(539.5, 441)
+scale = Vector2(2.812, 2.5)
+texture = ExtResource("6_2jbdd")
+script = ExtResource("1_cgngl")
+floor_speed = 30

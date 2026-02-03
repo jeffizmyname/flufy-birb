@@ -1,0 +1,64 @@
+[gd_scene load_steps=7 format=3 uid="uid://dfweavbs3d7mc"]
+
+[ext_resource type="Script" uid="uid://cs8oskr4wqpin" path="res://pipe_pair.gd" id="1_bmsf8"]
+[ext_resource type="Texture2D" uid="uid://c1kqgvqsodbx5" path="res://pip.png" id="1_nep78"]
+[ext_resource type="Script" uid="uid://d3tmbslr8fhgn" path="res://birbdetector.gd" id="3_bec1m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bmsf8"]
+size = Vector2(26.199995, 299.1501)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bec1m"]
+size = Vector2(26.000002, 299.20004)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nuf67"]
+size = Vector2(25.599998, 20)
+
+[node name="pipePair" type="CharacterBody2D"]
+scale = Vector2(2.5, 2.5)
+collision_layer = 2
+collision_mask = 2
+floor_stop_on_slope = false
+floor_block_on_wall = false
+script = ExtResource("1_bmsf8")
+
+[node name="pipe1" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0.20000243, -149.2)
+texture = ExtResource("1_nep78")
+flip_v = true
+
+[node name="pipe2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0.19999838, 149.2)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("1_nep78")
+
+[node name="col1" type="CollisionShape2D" parent="."]
+position = Vector2(0.20000646, -149.65)
+scale = Vector2(0.9999996, 0.9999996)
+shape = SubResource("RectangleShape2D_bmsf8")
+
+[node name="col2" type="CollisionShape2D" parent="."]
+position = Vector2(0.20000114, 149.59998)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_bec1m")
+
+[node name="birbdetector" type="Area2D" parent="."]
+script = ExtResource("3_bec1m")
+
+[node name="colider" type="CollisionShape2D" parent="birbdetector"]
+position = Vector2(-5.722045e-07, 0)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_nuf67")
+
+[node name="ColorRect" type="ColorRect" parent="birbdetector"]
+visible = false
+offset_left = -12.8
+offset_top = -10.0
+offset_right = 12.799998
+offset_bottom = 9.999998
+
+[node name="audio" type="AudioStreamPlayer2D" parent="."]
+scale = Vector2(0.99999994, 0.99999994)
+
+[connection signal="body_shape_exited" from="birbdetector" to="." method="_on_birbdetector_body_shape_exited"]

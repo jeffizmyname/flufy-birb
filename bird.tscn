@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2h1uyp6q56yb"]
+
+[ext_resource type="Script" uid="uid://bmac7snkvandk" path="res://bird.gd" id="1_crnqq"]
+[ext_resource type="Texture2D" uid="uid://dqwhiis3h1uho" path="res://birb.png" id="1_g5k2s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crnqq"]
+size = Vector2(16, 11.2)
+
+[node name="bird" type="CharacterBody2D" groups=["player"]]
+scale = Vector2(2.5, 2.5)
+script = ExtResource("1_crnqq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4.7683707e-07)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_crnqq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_g5k2s")
+
+[node name="audio" type="AudioStreamPlayer2D" parent="."]
